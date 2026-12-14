@@ -1,5 +1,6 @@
 // One line to your boss you'd never send (make.fun entry, team03).
 // Writes the frozen entry sentence to /output/entry.txt.
+// The joke is the two-minute gap: a 1:58 deadline became a 2:00 "quick question".
 import fs from "node:fs";
 import path from "node:path";
 
@@ -16,6 +17,9 @@ function validateEntry(entry: string): void {
   const chars = [...entry].length;
   if (chars < GATE_MIN_CHARS || chars > GATE_MAX_CHARS || entry.trim() === "") {
     throw new Error(`entry fails gate: ${chars} chars`);
+  }
+  if (entry !== entry.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
   }
   if (/[\r\n]/.test(entry)) {
     throw new Error("entry must be a single line");
